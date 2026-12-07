@@ -45,7 +45,7 @@ class Produto:
         else:
             print("Produto não cadastrado por erro")
 
-produto = Produto("Ar-cond", 15.40, 100)
+produto = Produto("Caderno", 15.40, 100)
 
 if produto.valido == True:
     print(f"Quantidade de produtos inicial: {produto.get_produto()}")
