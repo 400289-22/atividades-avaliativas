@@ -55,7 +55,7 @@ class Aluno:
         print("\n----------  FICHA DO ALUNO  ---------\n")
         print(f"Nome: {self.__nome}  |  Idade: {self.__idade}  |  Peso(Kg): {self.__peso_kg}  |  Mensalidade: R${self.__mensalidade:.2f}\n")
 
-aluno = Aluno("An", 19, 73.5, 100.00)
+aluno = Aluno("Ana", 19, 73.5, 100.00)
 
 aluno.exibir()
 
