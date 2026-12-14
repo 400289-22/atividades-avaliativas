@@ -8,7 +8,10 @@ class ContaBancaria:
         return self.__titular
     
     def set_saldo(self, saldo):
-        self.__saldo = saldo
+        if saldo >= 0:
+            self.__saldo = saldo
+        else:
+            print("Valor do saldo não permitido")
 
     def get_saldo(self):
         return self.__saldo
@@ -22,16 +25,22 @@ class ContaBancaria:
 
 class ContaCorrente(ContaBancaria):
     def __init__(self, titular, saldo, limite=1500.0):
-        super().__init__(titular, saldo)
         self.__limite = limite
+        super().__init__(titular, saldo)
 
     def limite(self):
         return self.get_saldo
 
+    def set_novo_saldo(self, saldo):
+        if saldo >= - self.__limite:
+            self._ContaBancaria__saldo = saldo
+        else:
+            print("Valor do saldo não permitido")
+
     def sacar(self, valor):
         if valor > 0 and self.get_saldo() + self.__limite >= valor:
             novo_saldo = self.get_saldo() - valor
-            self.set_saldo(novo_saldo)
+            self.set_novo_saldo(novo_saldo)
             print(f"Saque de R${valor:.2f} realizado!")
         else:
             print("Saque não permitido. Saldo e limite insuficientes.")
@@ -89,3 +98,4 @@ poupanca.extrato()
 poupanca.render()
 
 poupanca.extrato()
+
